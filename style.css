@@ -1,0 +1,1281 @@
+
+/* ==================================
+   CHRISTMAS LETTER FOR EVAN
+   Theme: Romantic Elegant Christmas
+================================== */
+
+:root {
+    --green: #10291f;
+    --green2: #1b3b2d;
+    --green3: #315543;
+    --gold: #d8bc83;
+    --cream: #f8f1e6;
+    --wine: #81534c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: var(--green);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button {
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+section {
+    position: relative;
+}
+
+
+/* ==================================
+   SNOW
+================================== */
+
+.snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 90;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: #fff;
+    animation: snowfall linear forwards;
+    text-shadow: 0 0 5px white;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-10px) translateX(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: .9;
+    }
+
+    100% {
+        transform: translateY(105vh) translateX(45px);
+        opacity: 0;
+    }
+}
+
+
+/* ==================================
+   CHRISTMAS LIGHTS
+================================== */
+
+.lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 25px;
+    display: flex;
+    justify-content: space-around;
+    z-index: 95;
+    pointer-events: none;
+}
+
+.lights span {
+    width: 8px;
+    height: 13px;
+    background: #f7d982;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #f7d982;
+    animation: twinkle 1.5s infinite alternate;
+}
+
+.lights span:nth-child(3n) {
+    background: #d8877d;
+    box-shadow: 0 0 12px #d8877d;
+}
+
+.lights span:nth-child(even) {
+    animation-delay: .7s;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .3;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* ==================================
+   MUSIC BUTTON
+================================== */
+
+.music-button {
+    position: fixed;
+    top: 30px;
+    right: 22px;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: #10291fdd;
+    color: var(--gold);
+    font-size: 21px;
+    cursor: pointer;
+    z-index: 110;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 15px #00000030;
+}
+
+
+/* ==================================
+   OPENING
+================================== */
+
+.opening {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 45px 20px 20px;
+    z-index: 20;
+    background:
+        radial-gradient(
+            ellipse at 50% 40%,
+            #315543,
+            #183729 50%,
+            #091d14 100%
+        );
+    transition: opacity .8s ease, transform .8s ease;
+    overflow: hidden;
+}
+
+.opening.opening-exit {
+    opacity: 0;
+    transform: scale(1.04);
+    pointer-events: none;
+}
+
+.opening-content {
+    width: 100%;
+    max-width: 550px;
+    position: relative;
+    z-index: 2;
+}
+
+.top-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.opening-trees {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.opening-trees span {
+    font-size: 42px;
+}
+
+.opening-star {
+    color: var(--gold);
+    font-size: 30px !important;
+}
+
+.opening-intro {
+    color: #d5dfd6;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.opening-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(75px, 15vw, 115px);
+    font-weight: 400;
+    color: var(--gold);
+    margin: 5px 0;
+}
+
+.opening-description {
+    font-size: 12px;
+    color: #d5dfd6;
+}
+
+
+/* ==================================
+   SANTA DELIVERY
+================================== */
+
+.delivery-scene {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    height: 190px;
+    margin: 12px auto 0;
+    overflow: hidden;
+}
+
+.moon {
+    position: absolute;
+    top: 12px;
+    right: 15%;
+    color: var(--gold);
+    font-size: 35px;
+}
+
+.sleigh {
+    position: absolute;
+    left: 50%;
+    top: -125px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    white-space: nowrap;
+    z-index: 4;
+    opacity: 0;
+}
+
+.sleigh.animate {
+    animation: santaDescent 3.7s cubic-bezier(.2,.7,.3,1) forwards;
+}
+
+.santa {
+    font-size: 63px;
+    display: inline-block;
+    animation: santaRide .6s infinite alternate;
+}
+
+.sleigh-emoji {
+    font-size: 70px;
+    display: inline-block;
+}
+
+.sleigh-sparkle {
+    font-size: 22px;
+    animation: sparkle 1s infinite alternate;
+}
+
+@keyframes santaDescent {
+    0% {
+        top: -125px;
+        opacity: 0;
+        transform: translateX(-50%) rotate(-12deg);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    45% {
+        transform: translateX(-50%) rotate(8deg);
+    }
+
+    75% {
+        transform: translateX(-50%) rotate(-4deg);
+    }
+
+    100% {
+        top: 75px;
+        opacity: 1;
+        transform: translateX(-50%) rotate(0);
+    }
+}
+
+@keyframes santaRide {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes sparkle {
+    from {
+        opacity: .3;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+.delivered-letter {
+    position: absolute;
+    left: 50%;
+    bottom: 25px;
+    font-size: 42px;
+    opacity: 0;
+    transform: translateX(-50%) scale(.2);
+    z-index: 5;
+}
+
+.delivered-letter.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+    animation: letterFloat 1.5s infinite alternate;
+}
+
+@keyframes letterFloat {
+    to {
+        margin-bottom: 10px;
+    }
+}
+
+.snow-ground {
+    position: absolute;
+    bottom: 0;
+    left: -5%;
+    width: 110%;
+    height: 25px;
+    background: #e9eee6;
+    border-radius: 50% 50% 0 0;
+    opacity: .8;
+}
+
+.delivery-text {
+    font-size: 12px;
+    color: var(--gold);
+    margin: 5px 0 18px;
+    min-height: 18px;
+}
+
+.open-area {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: .8s;
+}
+
+.open-area.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.open-area p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.gold-button {
+    padding: 14px 28px;
+    background: var(--gold);
+    color: var(--green);
+    border: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.gold-button:hover {
+    transform: translateY(-3px);
+    background: var(--cream);
+}
+
+.opening-footer {
+    margin-top: 27px;
+    color: #c1cec2;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* ==================================
+   MAIN SLIDES
+================================== */
+
+.main-website {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100svh;
+    overflow: hidden;
+}
+
+.main-website.show {
+    display: block;
+    animation: websiteAppear 1s ease;
+}
+
+@keyframes websiteAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 55px 25px 90px;
+    overflow: hidden;
+}
+
+.slide.active {
+    display: flex;
+    animation: slideEnter .65s ease;
+}
+
+@keyframes slideEnter {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* ==================================
+   SLIDE 1 - HERO
+================================== */
+
+.hero {
+    text-align: center;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #315543,
+            #10291f 75%
+        );
+}
+
+.hero-decoration {
+    color: var(--gold);
+    letter-spacing: 12px;
+    font-size: 20px;
+    margin-bottom: 35px;
+}
+
+.section-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-align: center;
+}
+
+.hero-small {
+    font-size: 12px;
+    color: #d5dfd6;
+    margin-top: 25px;
+}
+
+.hero h2,
+.closing-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 6vw, 43px);
+    font-weight: 400;
+    margin-top: 15px;
+}
+
+.hero h1,
+.closing-section h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(75px, 15vw, 110px);
+    color: var(--gold);
+    font-weight: 400;
+    margin: 0;
+}
+
+.hero h1 span,
+.closing-section h1 span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 30px;
+}
+
+.hero-description {
+    font-size: 13px;
+    color: #d4dfd5;
+    margin-top: 8px;
+}
+
+.hero-tree {
+    font-size: 75px;
+    margin: 25px 0;
+}
+
+.hero-bottom {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 13px;
+}
+
+
+/* ==================================
+   SECTION HEADINGS
+================================== */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 23px;
+}
+
+.section-heading h2,
+.wish-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 7vw, 43px);
+    font-weight: 400;
+    margin: 12px 0;
+}
+
+.section-heading h2 span,
+.wish-content h2 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.section-heading > p:last-child {
+    color: #d1dbd2;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* ==================================
+   SLIDE 2 - LETTER
+================================== */
+
+.letter-section {
+    background: #1b3b2d;
+}
+
+.letter-paper {
+    position: relative;
+    width: 100%;
+    max-width: 610px;
+    padding: 25px 32px;
+    background: var(--cream);
+    color: #394638;
+    box-shadow: 0 15px 40px #00000035;
+}
+
+.letter-top {
+    text-align: center;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #a48a60;
+    margin-bottom: 12px;
+}
+
+.letter-star {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    color: #bd9c61;
+}
+
+.letter-paper h3 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 4vw, 24px);
+    color: var(--wine);
+    font-weight: 400;
+    margin-bottom: 13px;
+}
+
+.letter-paper p {
+    font-size: 11px;
+    line-height: 1.65;
+    margin-bottom: 9px;
+}
+
+.letter-paper .letter-greeting {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.letter-signature {
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--wine);
+    margin-top: 12px;
+}
+
+.letter-signature span {
+    display: block;
+    font-family: 'Great Vibes', cursive;
+    font-size: 29px;
+}
+
+
+/* ==================================
+   SLIDE 3 - MEMORIES
+================================== */
+
+.memories-section {
+    background: var(--green);
+}
+
+.memories-section .section-heading {
+    margin-bottom: 20px;
+}
+
+.photo-gallery {
+    width: 100%;
+    max-width: 540px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.photo-card {
+    background: #f6efe4;
+    padding: 7px;
+    box-shadow: 0 10px 25px #00000035;
+    transition: .3s;
+}
+
+.photo-card:nth-child(odd) {
+    transform: rotate(-1deg);
+}
+
+.photo-card:nth-child(even) {
+    transform: rotate(1deg);
+}
+
+.photo-card img {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    display: block;
+    object-fit: cover;
+    background: #ddd4c4;
+}
+
+.photo-card p {
+    text-align: center;
+    padding: 8px 3px 4px;
+    color: #695d4d;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 10px;
+}
+
+
+/* ==================================
+   SLIDE 4 - WISH
+================================== */
+
+.wish-section {
+    background: #eee5d6;
+    color: #304336;
+    text-align: center;
+}
+
+.wish-content {
+    max-width: 650px;
+    width: 100%;
+}
+
+.wish-content .section-label {
+    color: #99794d;
+}
+
+.wish-content h2 span {
+    color: #9b7455;
+}
+
+.wish-icon {
+    font-size: 45px;
+    margin: 25px 0;
+}
+
+.wish-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(18px, 4vw, 24px);
+    line-height: 1.8;
+}
+
+.wish-bottom {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #8b795f;
+}
+
+.wish-stars {
+    margin-top: 35px;
+    color: #b18e59;
+    letter-spacing: 10px;
+}
+
+
+/* ==================================
+   SLIDE 5 - CLOSING
+================================== */
+
+.closing-section {
+    text-align: center;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #315543,
+            #10291f 75%
+        );
+}
+
+.closing-content {
+    max-width: 550px;
+}
+
+.closing-tree {
+    font-size: 70px;
+    margin-bottom: 20px;
+}
+
+.closing-section h2 {
+    margin-top: 25px;
+}
+
+.closing-section h1 {
+    font-size: clamp(65px, 13vw, 100px);
+}
+
+.closing-content > p:not(.section-label) {
+    color: #d4dfd5;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 15px;
+}
+
+.closing-heart {
+    color: #dc9a91;
+    font-size: 32px;
+    margin: 22px 0;
+}
+
+.closing-signature {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 18px;
+}
+
+.closing-signature span {
+    display: block;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.closing-decoration {
+    margin-top: 25px;
+    color: var(--gold);
+    letter-spacing: 9px;
+}
+
+
+/* ==================================
+   NAVIGATION
+================================== */
+
+.slide-navigation {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    width: min(90%, 430px);
+    padding: 9px 12px;
+    border: 1px solid #d8bc8370;
+    border-radius: 50px;
+    background: #10291feF;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 105;
+    box-shadow: 0 5px 25px #00000035;
+}
+
+.main-website.show .slide-navigation {
+    display: flex;
+}
+
+.nav-button {
+    border: none;
+    background: transparent;
+    color: var(--gold);
+    padding: 10px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.nav-button:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+#slideCounter {
+    color: var(--cream);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* ==================================
+   MOBILE RESPONSIVE
+================================== */
+
+@media(max-width: 600px) {
+
+    .opening {
+        padding: 45px 17px 20px;
+    }
+
+    .top-label {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .delivery-scene {
+        height: 175px;
+    }
+
+    .santa {
+        font-size: 50px;
+    }
+
+    .sleigh-emoji {
+        font-size: 55px;
+    }
+
+    .slide {
+        padding: 48px 18px 75px;
+    }
+
+    .letter-paper {
+        padding: 19px 20px;
+    }
+
+    .letter-paper p {
+        font-size: 10px;
+        line-height: 1.55;
+        margin-bottom: 7px;
+    }
+
+    .letter-paper .letter-greeting {
+        font-size: 11px;
+    }
+
+    .letter-signature {
+        margin-top: 8px;
+    }
+
+    .letter-signature span {
+        font-size: 26px;
+    }
+
+    .photo-gallery {
+        max-width: 420px;
+        gap: 10px;
+    }
+
+    .photo-card {
+        padding: 5px;
+    }
+
+    .photo-card img {
+        aspect-ratio: 5 / 4;
+    }
+
+    .photo-card p {
+        font-size: 9px;
+    }
+
+    .section-heading {
+        margin-bottom: 18px;
+    }
+
+    .wish-quote {
+        font-size: 19px;
+    }
+
+    .music-button {
+        top: 18px;
+        right: 15px;
+    }
+
+    .slide-navigation {
+        bottom: 10px;
+        width: 92%;
+    }
+}
+
+
+/* SHORT SCREENS */
+
+@media(max-height: 700px) {
+
+    .letter-paper {
+        padding: 14px 22px;
+    }
+
+    .letter-paper p {
+        font-size: 9px;
+        line-height: 1.45;
+        margin-bottom: 5px;
+    }
+
+    .letter-paper h3 {
+        font-size: 19px;
+        margin-bottom: 8px;
+    }
+
+    .letter-top {
+        margin-bottom: 7px;
+    }
+
+    .letter-signature {
+        margin-top: 5px;
+    }
+
+    .letter-signature span {
+        font-size: 23px;
+    }
+
+    .hero-tree {
+        margin: 12px 0;
+    }
+
+    .photo-gallery {
+        max-width: 420px;
+        gap: 8px;
+    }
+
+    .photo-card img {
+        aspect-ratio: 5 / 3.8;
+    }
+
+    .photo-card p {
+        padding: 5px 2px;
+    }
+}
+
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* NEW CHRISTMAS OPENING SLIDE */
+
+.hero-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(48px, 10vw, 75px);
+    font-weight: 400;
+    color: var(--gold);
+    margin: 5px 0 15px;
+}
+
+.hero-tree {
+    font-size: 95px;
+    margin: 20px 0;
+    filter: drop-shadow(0 0 18px #d8bc8340);
+    animation: treeGlow 2s infinite alternate;
+}
+
+.hero-stars {
+    color: var(--gold);
+    font-size: 19px;
+    margin: 25px 0;
+    animation: sparkle 2s infinite alternate;
+}
+
+@keyframes treeGlow {
+    from {
+        filter: drop-shadow(0 0 8px #d8bc8340);
+    }
+
+    to {
+        filter: drop-shadow(0 0 25px #d8bc83a0);
+    }
+}
+
+
+/* FIX POSISI OPENING MOBILE */
+
+@media (max-width: 600px) {
+
+    .opening {
+        align-items: center;
+        justify-content: center;
+    }
+
+    .opening-content {
+        transform: translateY(-35px);
+    }
+
+    .top-label {
+        margin-bottom: 15px;
+    }
+
+    .opening-trees {
+        margin-bottom: 12px;
+    }
+
+    .opening-name {
+        margin-top: 0;
+    }
+
+    .delivery-scene {
+        margin-top: 0;
+        height: 135px;
+    }
+
+    .delivery-text {
+        margin-top: 0;
+        margin-bottom: 8px;
+    }
+
+    .open-area p {
+        margin-bottom: 10px;
+    }
+
+    .opening-footer {
+        margin-top: 14px;
+    }
+}
+
+
+
+/* =========================================
+   FINAL FIX - SLIDE LAYOUT & MOBILE SCROLL
+========================================= */
+
+/* Area utama website */
+.main-website {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.main-website.show {
+    display: block;
+    animation: websiteAppear 1s ease;
+}
+
+/* Semua slide */
+.main-website .slide {
+    position: relative;
+    inset: auto;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 38px 25px 125px;
+    overflow: visible;
+    box-sizing: border-box;
+}
+
+/* Slide yang sedang aktif */
+.main-website .slide.active {
+    display: flex;
+    animation: slideEnter .5s ease;
+}
+
+/* Konten slide */
+.hero,
+.letter-section,
+.memories-section,
+.wish-section,
+.closing-section {
+    text-align: center;
+}
+
+/* Surat */
+.letter-paper {
+    width: 100%;
+    max-width: 610px;
+    flex-shrink: 0;
+}
+
+/* Galeri */
+.photo-gallery {
+    width: 100%;
+    max-width: 540px;
+    flex-shrink: 0;
+}
+
+/* Navigasi */
+.slide-navigation {
+    position: fixed;
+    left: 50%;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+
+    width: min(92%, 430px);
+    padding: 9px 12px;
+
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 105;
+
+    background: rgba(16, 41, 31, .96);
+    backdrop-filter: blur(12px);
+    border: 1px solid #d8bc8370;
+    border-radius: 50px;
+
+    box-shadow: 0 5px 25px #00000045;
+}
+
+.main-website.show .slide-navigation {
+    display: flex;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .main-website .slide {
+        min-height: 100dvh;
+        padding: 30px 18px 115px;
+        justify-content: flex-start;
+    }
+
+    .section-heading {
+        margin-bottom: 18px;
+    }
+
+    .letter-paper {
+        width: 100%;
+        max-width: 450px;
+        padding: 19px 20px;
+    }
+
+    .photo-gallery {
+        width: 100%;
+        max-width: 420px;
+        gap: 10px;
+    }
+
+    .photo-card {
+        padding: 5px;
+    }
+
+    .photo-card img {
+        aspect-ratio: 5 / 4;
+    }
+
+    .wish-content,
+    .closing-content {
+        width: 100%;
+    }
+
+    .slide-navigation {
+        width: 92%;
+        bottom: max(10px, env(safe-area-inset-bottom));
+    }
+
+    .nav-button {
+        padding: 10px 8px;
+        font-size: 9px;
+    }
+}
+
+/* =========================================
+   SHORT MOBILE SCREENS
+========================================= */
+
+@media (max-width: 600px) and (max-height: 700px) {
+
+    .main-website .slide {
+        padding-top: 22px;
+        padding-bottom: 110px;
+    }
+
+    .hero-tree {
+        margin: 12px 0;
+    }
+
+    .hero-decoration {
+        margin-bottom: 18px;
+    }
+
+    .wish-icon {
+        margin: 15px 0;
+    }
+
+    .wish-stars {
+        margin-top: 20px;
+    }
+
+    .closing-tree {
+        margin-bottom: 12px;
+    }
+}
